@@ -15,7 +15,6 @@ class ItemHomepage {
 
 class ItemCard extends StatelessWidget {
   final ItemHomepage item;
-  
 
   const ItemCard(this.item, {super.key});
 
@@ -59,7 +58,6 @@ class ItemCard extends StatelessWidget {
             );
           } else if (item.name == "Logout") {
             if (isLoggedIn) {
-
               await context.read<AuthState>().logout();
 
               if (!context.mounted) return;
@@ -67,9 +65,7 @@ class ItemCard extends StatelessWidget {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Successfully logged out!')),
               );
-            } else {
-              
-            }
+            } else {}
           }
         },
         child: Container(

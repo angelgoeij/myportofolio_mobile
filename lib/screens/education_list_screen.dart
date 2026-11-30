@@ -9,8 +9,7 @@ class EducationListScreen extends StatefulWidget {
   const EducationListScreen({super.key});
 
   @override
-  State<EducationListScreen> createState() =>
-      _EducationListScreenState();
+  State<EducationListScreen> createState() => _EducationListScreenState();
 }
 
 class _EducationListScreenState extends State<EducationListScreen> {
@@ -40,18 +39,14 @@ class _EducationListScreenState extends State<EducationListScreen> {
     setState(() {
       final education = _educations[index];
 
-      _educations[index] = education.copyWith(
-        starredBy: !education.starredBy,
-      );
+      _educations[index] = education.copyWith(starredBy: !education.starredBy);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Achievements: Education'),
-      ),
+      appBar: AppBar(title: const Text('Achievements: Education')),
       drawer: const LeftDrawer(),
 
       body: FutureBuilder<List<Education>>(
@@ -60,9 +55,7 @@ class _EducationListScreenState extends State<EducationListScreen> {
         builder: (context, snapshot) {
           // Loading state
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           // Error state
@@ -102,9 +95,7 @@ class _EducationListScreenState extends State<EducationListScreen> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 child: SizedBox(
                   height: MediaQuery.of(context).size.height * 0.7,
-                  child: const Center(
-                    child: Text('No education found.'),
-                  ),
+                  child: const Center(child: Text('No education found.')),
                 ),
               ),
             );
@@ -144,12 +135,8 @@ class _EducationListScreenState extends State<EducationListScreen> {
                     // Star icon
                     trailing: IconButton(
                       icon: Icon(
-                        education.starredBy
-                            ? Icons.star
-                            : Icons.star_border,
-                        color: education.starredBy
-                            ? Colors.amber
-                            : Colors.grey,
+                        education.starredBy ? Icons.star : Icons.star_border,
+                        color: education.starredBy ? Colors.amber : Colors.grey,
                         size: 28,
                       ),
 
@@ -157,9 +144,7 @@ class _EducationListScreenState extends State<EducationListScreen> {
                         _toggleStar(index);
                       },
 
-                      tooltip: education.starredBy
-                          ? 'Remove star'
-                          : 'Add star',
+                      tooltip: education.starredBy ? 'Remove star' : 'Add star',
                     ),
 
                     // Navigate to education details
@@ -168,9 +153,7 @@ class _EducationListScreenState extends State<EducationListScreen> {
                         context,
                         MaterialPageRoute(
                           builder: (context) =>
-                              EducationDetailScreen(
-                            education: education,
-                          ),
+                              EducationDetailScreen(education: education),
                         ),
                       );
                     },

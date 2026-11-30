@@ -39,7 +39,6 @@ class ApiClient {
         .toList();
   }
 
-
   Future<List<Education>> getEducations() async {
     final response = await _client.get(
       _uri('/api/v1/education/'),
@@ -133,5 +132,5 @@ class ApiClient {
     }
 
     throw ApiException(response.statusCode, response.body);
-  }  
+  }
 }

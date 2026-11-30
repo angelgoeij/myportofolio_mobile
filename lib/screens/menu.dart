@@ -22,7 +22,9 @@ class MyHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLoggedIn = context.watch<AuthState>().isLoggedIn;
-    final visibleItems = items.where((item) => item.name != "Logout" || isLoggedIn).toList();
+    final visibleItems = items
+        .where((item) => item.name != "Logout" || isLoggedIn)
+        .toList();
     return Scaffold(
       appBar: AppBar(
         title: const Text(

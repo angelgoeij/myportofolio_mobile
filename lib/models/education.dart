@@ -17,7 +17,7 @@ class Education {
 
   factory Education.fromJson(Map<String, dynamic> json) =>
       _$EducationFromJson(json);
-  
+
   @JsonKey(includeToJson: false)
   final String? id;
   final String title;
@@ -29,9 +29,7 @@ class Education {
   @JsonKey(defaultValue: '')
   final String educationImageUrl;
 
-Education copyWith({
-    bool? starredBy,
-  }) {
+  Education copyWith({bool? starredBy}) {
     return Education(
       id: id,
       title: title,
@@ -42,6 +40,6 @@ Education copyWith({
       starredBy: starredBy ?? this.starredBy,
     );
   }
-  
+
   Map<String, dynamic> toJson() => _$EducationToJson(this);
 }

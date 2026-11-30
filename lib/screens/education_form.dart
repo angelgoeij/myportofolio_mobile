@@ -107,7 +107,10 @@ class _EducationFormPageState extends State<EducationFormPage> {
       );
 
       // 5. Send project data to Django API.
-      await context.read<ApiClient>().createEducation(newEducation, token: token);
+      await context.read<ApiClient>().createEducation(
+        newEducation,
+        token: token,
+      );
 
       if (!mounted) return;
 
