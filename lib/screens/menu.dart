@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/widgets/project_card.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
+import 'package:provider/provider.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
 
 class MyHomePage extends StatelessWidget {
   MyHomePage({super.key});
@@ -19,6 +21,10 @@ class MyHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLoggedIn = context.watch<AuthState>().isLoggedIn;
+    final visibleItems = items
+        .where((item) => item.name != "Logout" || isLoggedIn)
+        .toList();
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -68,7 +74,7 @@ class MyHomePage extends StatelessWidget {
                       mainAxisSpacing: 10,
                       crossAxisCount: 3,
                       shrinkWrap: true,
-                      children: items.map((ItemHomepage item) {
+                      children: visibleItems.map((ItemHomepage item) {
                         return ItemCard(item);
                       }).toList(),
                     ),
