@@ -168,10 +168,12 @@ As an additional improvement, I implemented the logout functionality. Previously
 
 File *.g.dart dimasukkan ke .gitignore karena merupakan file hasil generate dari build_runner, sehingga tidak perlu disimpan secara manual di repository. CI dapat menghasilkan kembali file tersebut sebelum melakukan analisis dan build aplikasi.
 
-5. AI Prompting Log: I did not use AI to complete Assignment 9, as I implemented the required features independently. However, for this assignment, I needed AI assistance, particularly when implementing the login and logout functionality and connecting it to the API.
+5. AI Disclosure : I did not use AI to complete Assignment 9, as I implemented the required features independently. However, for this assignment, I needed AI assistance, particularly when implementing the login and logout functionality and connecting it to the API.
 
 My prompting strategy was to provide specific questions, relevant code snippets, and descriptions of the errors or expected behavior. Instead of asking AI to generate the entire application, I focused on individual problems and features so I could understand the explanations and apply the suggested solutions to my existing project.
 
 However, I also noticed some limitations when using AI. Some suggestions did not always match my existing project structure or implementation, and certain code required adjustments to work correctly with my existing classes and widgets. To address these limitations, I compared the suggestions with my existing code and assignment requirements, referred to previous tutorials, and manually tested the implemented features.
 
 Overall, I treated AI as a learning and debugging assistant rather than relying on it to complete the assignment. I reviewed and adjusted the suggested code myself to ensure that I understood the implementation and that the final application worked as expected.
+
+AI Prompting Log: https://chatgpt.com/share/6b0d4055-3e10-83ec-9959-a3bc08e8cb81
