@@ -139,3 +139,39 @@ To handle these limitations, I checked the suggestions against my existing code 
 Overall, I treated AI as a learning and debugging assistant rather than relying on it to write the entire project. I still reviewed the suggestions, made the necessary adjustments, and checked the final results myself to ensure that I understood the implementation and that it fulfilled the assignment requirements.
 
 AI Prompting Log: https://chatgpt.com/share/6b039a9e-8504-83ec-9dcc-c3a7644c8123
+
+
+## Assignment 9
+
+— 24 November, 2026
+
+I started working on the assignment by reviewing the requirements and learning how JSON serialization works in Flutter. I explored json_serializable, JsonKey, and build_runner to generate Dart model classes that match my Django REST Framework serializers. One challenge was ensuring that the model fields correctly matched the backend response, especially optional fields and server-generated IDs.
+
+
+I continued by extending my ApiClient to support GET and POST requests. I implemented the List Screen using FutureBuilder and RefreshIndicator, including loading, error, and empty states. I also created a Detail Screen to display the information of each selected entry and connected the screens to the homepage and LeftDrawer.
+
+— 28 November, 2026
+
+I focused on integrating authentication into the form submission process. I learned how to retrieve the authentication token from AuthState and include it in POST request headers. I also implemented error handling using ApiException and SnackBar, including handling unauthorized responses that require users to log in again.
+
+
+As an additional improvement, I implemented the logout functionality. Previously, the Logout button existed but was not functional. I connected it to the authentication state so users could properly log out, clear their sessions, and return to the login screen.
+
+- 30 November, 2026:
+1.  @JsonSerializable(fieldRename: FieldRename.snake) mempermudah konversi antara Dart object dan JSON dengan mengubah nama field menjadi snake_case, sesuai format Django. Sementara itu, @JsonKey(includeToJson: false) mencegah field id ikut dikirim karena ID dibuat otomatis oleh server. Pendekatan ini mengurangi kesalahan penamaan field dan mencegah bug seperti mengirim ID yang tidak valid saat membuat data baru.
+
+2. Future diinisialisasi di initState() agar request API hanya dijalankan sekali ketika halaman dibuat, bukan berulang kali setiap build() dipanggil. Sementara itu, ApiException membantu menangani HTTP error secara jelas berdasarkan status code, sehingga aplikasi dapat membedakan kegagalan seperti 401 dan 404 daripada hanya menerima null tanpa mengetahui penyebabnya.
+
+3. SessionAuthentication menggunakan session dan cookie yang biasanya cocok untuk aplikasi web berbasis browser. Sebaliknya, TokenAuthentication menggunakan token yang dikirim melalui HTTP header, sehingga lebih sesuai untuk aplikasi mobile seperti myportfolio_mobile. Keduanya tetap diaktifkan pada backend agar website Django tetap dapat menggunakan session, sementara aplikasi Flutter menggunakan token untuk autentikasi API.
+
+4. Job build menggunakan very_good_workflows untuk menjalankan pemeriksaan kualitas kode, seperti formatting, static analysis, dan testing. Job build_apk bertugas membangun APK release agar dapat diunduh sebagai artefak dari GitHub Actions.
+
+File *.g.dart dimasukkan ke .gitignore karena merupakan file hasil generate dari build_runner, sehingga tidak perlu disimpan secara manual di repository. CI dapat menghasilkan kembali file tersebut sebelum melakukan analisis dan build aplikasi.
+
+5. AI Prompting Log: I did not use AI to complete Assignment 9, as I implemented the required features independently. However, for this assignment, I needed AI assistance, particularly when implementing the login and logout functionality and connecting it to the API.
+
+My prompting strategy was to provide specific questions, relevant code snippets, and descriptions of the errors or expected behavior. Instead of asking AI to generate the entire application, I focused on individual problems and features so I could understand the explanations and apply the suggested solutions to my existing project.
+
+However, I also noticed some limitations when using AI. Some suggestions did not always match my existing project structure or implementation, and certain code required adjustments to work correctly with my existing classes and widgets. To address these limitations, I compared the suggestions with my existing code and assignment requirements, referred to previous tutorials, and manually tested the implemented features.
+
+Overall, I treated AI as a learning and debugging assistant rather than relying on it to complete the assignment. I reviewed and adjusted the suggested code myself to ensure that I understood the implementation and that the final application worked as expected.
